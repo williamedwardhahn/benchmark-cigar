@@ -6,17 +6,18 @@ import { esc, eyebrow, cigarCard, icon } from '../ui.js';
 const plural = n => `${n} ${n === 1 ? 'house' : 'houses'}`;
 
 export function render() {
-  const hero = getCigar('cohiba-bhk-56');
+  // The hero is our own band on a robusto, not another maker's cigar.
+  const hero = { label: 'A cigar wearing the Benchmark band', name: 'Benchmark', length: 127, ring: 50, shape: 'parejo', shade: 'colorado-maduro', band: { a: '#121212', b: '#C5A059', c: '#C5A059', mark: true } };
   const behike = ['cohiba-bhk-52', 'cohiba-bhk-54', 'cohiba-bhk-56'].map(getCigar);
   const cuban = houses.filter(h => h.origin === 'Cuba').length;
   const inHumidor = store.humidorTotal();
 
   const html = `
   <section class="hero">
-    ${eyebrow('Edition II — The Havana Index')}
+    ${eyebrow('Benchmark Cigar')}
     <h1 class="display">Crafted by Time.<br><em>Perfected by Hand.</em></h1>
     <p class="lede">The great cigar houses of Cuba and beyond: every flagship drawn to scale, with a humidor and tasting journal of your own.</p>
-    <a class="hero-art" href="#/cigar/${hero.id}" aria-label="${esc(hero.house.name)} ${esc(hero.name)}">${cigarSVG(hero)}</a>
+    <div class="hero-art">${cigarSVG(hero)}</div>
     <div class="hero-cta">
       <a class="btn" href="#/houses">Explore the houses</a>
       <a class="btn ghost" href="#/guide">Read the guide</a>
@@ -30,7 +31,7 @@ export function render() {
 
   <section class="section">
     <div class="spotlight">
-      ${eyebrow('Spotlight — Cohiba')}
+      ${eyebrow('Reference spotlight — Cohiba')}
       <h2>Línea Behike</h2>
       <p class="serif">The rarest regular-production cigar in Cuba.</p>
       <p class="muted">Behike is Cohiba’s top line, launched in 2010 in three sizes. Its blend adds <strong>medio tiempo</strong>, a scarce leaf that grows above the ligero on only some sun-grown plants.</p>
@@ -45,7 +46,7 @@ export function render() {
   </section>
 
   ${inHumidor ? `<section class="section">
-    <a class="banner" href="#/humidor">
+    <a class="banner" href="#/mine">
       <div><div class="micro gold">Your humidor</div><div class="strong">${inHumidor} cigar${inHumidor === 1 ? '' : 's'} resting</div></div>
       ${icon('chevron')}
     </a>
@@ -72,5 +73,5 @@ export function render() {
     </div>
   </section>`;
 
-  return { title: 'Benchmark Cigar', html };
+  return { title: '', html };
 }

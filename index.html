@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Benchmark Cigar — The Havana Index</title>
-  <meta name="description" content="The great cigar houses of Cuba and beyond, with every flagship drawn to scale, plus a personal humidor and tasting journal.">
+  <title>Benchmark Cigar — a guide to the great cigar houses</title>
+  <meta name="description" content="A guide to the great cigar houses of Cuba and beyond, with every flagship drawn to scale, plus a personal humidor and tasting journal.">
+  <link rel="canonical" href="https://benchmarkcigar.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Benchmark Cigar">
+  <meta property="og:title" content="Benchmark Cigar">
+  <meta property="og:description" content="Crafted by time. Perfected by hand. A guide to the great cigar houses, drawn to scale.">
+  <meta property="og:url" content="https://benchmarkcigar.com/">
+  <meta property="og:image" content="https://benchmarkcigar.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0A0A0A">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,18 +30,30 @@
 <body>
   <a class="skip" href="#view">Skip to content</a>
 
+  <!-- Shared icon shapes. The mark is a surveyor's bench mark: a bar over a broad arrow. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M5 6.500h14M12 6.500v11.500M12 6.500L6.800 17.500M12 6.500l5.200 11"/></symbol>
+    <symbol id="i-discover" viewBox="0 0 24 24"><path d="M12 3l2.400 5.600L20 11l-5.600 2.400L12 19l-2.400-5.600L4 11l5.600-2.400z"/></symbol>
+    <symbol id="i-houses" viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v9a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/></symbol>
+    <symbol id="i-mine" viewBox="0 0 24 24"><rect x="3.500" y="7" width="17" height="12" rx="2"/><path d="M3.500 11h17M10 11v2.500h4V11"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.300-4.300"/></symbol>
+  </svg>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#/" aria-label="Benchmark Cigar home"><i></i>Benchmark Cigar</a>
+      <a class="brand" href="#/" aria-label="Benchmark Cigar home">
+        <svg class="mark" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" aria-hidden="true"><use href="#i-mark"/></svg>
+        <span>Benchmark<span class="brand-sub"> Cigar</span></span>
+      </a>
       <nav class="topnav" aria-label="Primary">
         <a href="#/" data-tab="discover">Discover</a>
         <a href="#/houses" data-tab="houses">Houses</a>
-        <a href="#/humidor" data-tab="humidor">Humidor</a>
-        <a href="#/journal" data-tab="journal">Journal</a>
+        <a href="#/mine" data-tab="mine">My Cigars</a>
         <a href="#/guide" data-tab="guide">Guide</a>
       </nav>
       <a class="search-link" href="#/search" aria-label="Search">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/></svg>
+        <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" aria-hidden="true"><use href="#i-search"/></svg>
         <span>Search</span>
       </a>
     </div>
@@ -41,23 +63,19 @@
 
   <nav class="tabbar" aria-label="Primary">
     <a href="#/" data-tab="discover">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.600L20 11l-5.6 2.400L12 19l-2.400-5.600L4 11l5.600-2.400z"/></svg>
+      <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-discover"/></svg>
       <span>Discover</span>
     </a>
     <a href="#/houses" data-tab="houses">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l8-6 8 6v9a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/></svg>
+      <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-houses"/></svg>
       <span>Houses</span>
     </a>
-    <a href="#/humidor" data-tab="humidor">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2"/><path d="M3.5 11h17M10 11v2.500h4V11"/></svg>
-      <span>Humidor</span>
-    </a>
-    <a href="#/journal" data-tab="journal">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h11a1 1 0 011 1v15H7a2 2 0 01-2-2V5a1 1 0 011-1zM9 8h6M9 12h6"/></svg>
-      <span>Journal</span>
+    <a href="#/mine" data-tab="mine">
+      <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mine"/></svg>
+      <span>My Cigars</span>
     </a>
     <a href="#/guide" data-tab="guide">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>
+      <svg class="icon" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-guide"/></svg>
       <span>Guide</span>
     </a>
   </nav>
@@ -66,7 +84,10 @@
 
   <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
     <div class="gate-card">
-      <span class="brand"><i></i>Benchmark Cigar</span>
+      <span class="brand">
+        <svg class="mark" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" aria-hidden="true"><use href="#i-mark"/></svg>
+        <span>Benchmark Cigar</span>
+      </span>
       <h2 id="gateTitle">Are you of legal smoking age?</h2>
       <p class="muted">This is a reference about premium cigars, intended for adults.</p>
       <button class="btn block" data-action="confirm-age">Yes, enter</button>

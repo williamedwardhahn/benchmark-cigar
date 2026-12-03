@@ -1,7 +1,7 @@
 import { getCigar, STRENGTHS, SHAPES, SHADES, diameterMm, inches, smokeMinutes } from '../data/index.js';
 import { store } from '../store.js';
 import { cigarSVG } from '../components/cigar.js';
-import { esc, eyebrow, backBar, cigarRow, icon, strengthDots, fmtDate } from '../ui.js';
+import { esc, eyebrow, backBar, cigarRow, icon, strengthDots, fmtDate, referenceNote } from '../ui.js';
 
 export const stars = n => `<span class="stars" role="img" aria-label="${n} out of 5">${'★'.repeat(n)}<span>${'★'.repeat(5 - n)}</span></span>`;
 
@@ -66,7 +66,9 @@ export function render({ params }) {
   ${siblings.length ? `<section class="section">
     <div class="section-head"><h2>More from ${esc(h.name)}</h2></div>
     <div class="rows">${siblings.map(s => cigarRow(s, { showHouse: false })).join('')}</div>
-  </section>` : ''}`;
+  </section>` : ''}
+
+  ${referenceNote(h.name)}`;
 
   return { title: `${h.name} ${c.name}`, html };
 }

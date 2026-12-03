@@ -1,56 +1,9 @@
+// The form for recording a tasting. Entries are listed in views/mine.js.
+
 import { houses, getCigar } from '../data/index.js';
 import { store } from '../store.js';
-import { esc, pageHeader, backBar, emptyState, icon, fmtDate, size } from '../ui.js';
+import { esc, pageHeader, backBar, size } from '../ui.js';
 import { cigarSVG } from '../components/cigar.js';
-import { stars } from './cigar.js';
-
-export function render() {
-  const { journal, units } = store.get();
-  const avg = journal.length ? (journal.reduce((a, e) => a + e.rating, 0) / journal.length).toFixed(1) : '—';
-
-  const html = `
-  ${pageHeader({ kicker: 'Your notes', title: 'Journal' })}
-  <a class="btn block" href="#/log">${icon('pen')}<span>Log a tasting</span></a>
-
-  ${journal.length ? `
-    <dl class="stats left">
-      <div><dt>${journal.length}</dt><dd>Tastings</dd></div>
-      <div><dt>${avg}</dt><dd>Average</dd></div>
-      <div><dt>${new Set(journal.map(e => e.cigarId)).size}</dt><dd>Cigars tried</dd></div>
-    </dl>
-    <div class="rows">
-      ${journal.map(e => {
-        const c = getCigar(e.cigarId);
-        return `<article class="entry">
-          <div class="entry-top">
-            <a href="${c ? `#/cigar/${c.id}` : '#/journal'}">
-              <div class="micro gold">${esc(c ? c.house.name : 'Unknown')}</div>
-              <div class="strong">${esc(c ? c.name : e.cigarId)}</div>
-            </a>
-            <button class="icon-only" data-action="delete-entry" data-id="${esc(e.id)}" aria-label="Delete this tasting">${icon('trash')}</button>
-          </div>
-          <div class="entry-top">${stars(e.rating)}<span class="muted small">${esc(fmtDate(e.date))}</span></div>
-          ${e.pairing ? `<p class="muted small">With ${esc(e.pairing)}</p>` : ''}
-          ${e.notes ? `<p>${esc(e.notes)}</p>` : ''}
-        </article>`;
-      }).join('')}
-    </div>`
-  : emptyState('No tastings yet.', 'Record what you smoked, what you drank with it and what you thought.')}
-
-  <section class="section">
-    <div class="card">
-      <p class="eyebrow">Your data</p>
-      <p class="muted small">Your humidor, wishlist and journal are stored only in this browser. Export a backup to keep them safe or move them to another device.</p>
-      <div class="btn-row">
-        <button class="btn ghost" data-action="export">Export backup</button>
-        <label class="btn ghost">Import backup<input type="file" accept="application/json,.json" data-import hidden></label>
-        <button class="btn ghost" data-action="units">Units: ${units === 'metric' ? 'mm' : 'inches'}</button>
-      </div>
-    </div>
-  </section>`;
-
-  return { title: 'Journal', html };
-}
 
 // ---- Log a tasting --------------------------------------------------------
 
@@ -61,8 +14,8 @@ export function renderLog({ params }) {
   const have = chosen ? store.count(chosen.id) : 0;
 
   const html = `
-  ${backBar(chosen ? `#/cigar/${chosen.id}` : '#/journal', chosen ? chosen.name : 'Journal')}
-  ${pageHeader({ kicker: 'Journal', title: 'Log a tasting' })}
+  ${backBar(chosen ? `#/cigar/${chosen.id}` : '#/mine?tab=journal', chosen ? chosen.name : 'My Cigars')}
+  ${pageHeader({ kicker: 'My Cigars', title: 'Log a tasting' })}
 
   ${chosen ? `<div class="cigar-stage small">${cigarSVG(chosen)}</div>` : ''}
 

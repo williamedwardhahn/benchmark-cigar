@@ -69,7 +69,8 @@ main:focus { outline: none; }
 }
 .topbar-inner { height: var(--topbar); max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.brand i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.brand .mark { width: 20px; height: 20px; color: var(--gold); flex: none; }
+.brand-sub { color: var(--muted); font-weight: 500; }
 .topnav { display: none; }
 .search-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--muted); }
 .search-link .icon { width: 15px; height: 15px; color: var(--gold); }
@@ -85,7 +86,7 @@ main.enter { animation: enter 0.4s var(--ease); }
 
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   padding-bottom: var(--safe-b);
   background: rgba(12, 12, 13, 0.86);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -178,8 +179,11 @@ strong { font-weight: 600; color: var(--text); }
 
 /* Cigar list rows */
 .rows { display: grid; gap: 10px; }
-.cigar-row { display: grid; gap: 12px; padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); transition: border-color 0.3s; }
+.cigar-row { position: relative; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); transition: border-color 0.3s; }
+.cigar-row-link { display: grid; gap: 12px; padding: 16px 16px 14px; border-radius: inherit; }
 .cigar-row:active { border-color: rgba(197, 160, 89, 0.5); }
+.cigar-row.has-extra .cigar-row-body { padding-right: 118px; }
+.cigar-row-extra { position: absolute; right: 12px; bottom: 12px; }
 .cigar-row-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .cigar-row-name { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
 .cigar-row-meta { display: flex; align-items: center; gap: 8px; flex: none; }
@@ -312,7 +316,7 @@ strong { font-weight: 600; color: var(--text); }
 
 /* ---- 7. Larger screens -------------------------------------------------- */
 @media (hover: hover) {
-  .house-card:hover, .cigar-card:hover, .cigar-row:hover, .size-row:hover, a.card:hover, .origin-tile:hover, .result:hover { border-color: rgba(197, 160, 89, 0.45); }
+  .house-card:hover, .cigar-card:hover, .cigar-row:hover, .cigar-row:focus-within, .size-row:hover, a.card:hover, .origin-tile:hover, .result:hover { border-color: rgba(197, 160, 89, 0.45); }
   .house-card:hover { transform: translateY(-3px); }
   .btn:hover { background: #fff; }
   .btn.ghost:hover { background: transparent; border-color: var(--gold); }
@@ -364,5 +368,10 @@ strong { font-weight: 600; color: var(--text); }
 }
 
 /* Spacing fixes */
-main > .btn.block { margin-bottom: 26px; }
+main .btn.block + .stats, main .btn.block + .empty { margin-top: 26px; }
 .section-head.split + p { margin-bottom: 14px; }
+
+/* Mark and compact brand */
+.mark { width: 18px; height: 18px; }
+.gate-card .brand { gap: 8px; }
+@media (max-width: 359px) { .brand-sub { display: none; } }

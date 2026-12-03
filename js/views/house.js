@@ -1,6 +1,6 @@
 import { getHouse, getCigar, STRENGTHS } from '../data/index.js';
 import { store } from '../store.js';
-import { esc, eyebrow, backBar, cigarRow, radar, strengthDots } from '../ui.js';
+import { esc, eyebrow, backBar, cigarRow, radar, strengthDots, referenceNote } from '../ui.js';
 
 export function render({ params }) {
   const h = getHouse(params.id);
@@ -62,7 +62,9 @@ export function render({ params }) {
         <p class="strong">${esc(h.pairing)}</p>
       </div>
     </div>
-  </section>`;
+  </section>
+
+  ${referenceNote(h.name)}`;
 
   return { title: h.name, html };
 }

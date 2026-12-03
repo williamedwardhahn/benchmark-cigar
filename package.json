@@ -1,0 +1,9 @@
+{
+  "name": "benchmark-cigar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "serve": "python3 -m http.server 8932"
+  }
+}

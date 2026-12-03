@@ -47,25 +47,38 @@ export function backBar(href, label) {
 }
 
 // A cigar in a vertical list, drawn to a shared scale of 200 mm.
+// `extra` holds controls (such as a stepper). It is rendered beside the link,
+// never inside it, so buttons are not nested in an anchor.
 export function cigarRow(c, { showHouse = true, extra = '' } = {}) {
   const n = store.count(c.id);
-  return `<a class="cigar-row" href="#/cigar/${c.id}">
-    <div class="cigar-row-art">${cigarSVG(c, { span: 200 })}</div>
-    <div class="cigar-row-body">
-      <div>
-        ${showHouse ? `<div class="micro gold">${esc(c.house.name)}</div>` : ''}
-        <div class="cigar-row-name">${esc(c.name)}</div>
-        <div class="muted small">${esc(size(c))} · ≈${smokeMinutes(c)} min${c.galera ? ` · ${esc(c.galera)}` : ''}</div>
+  return `<div class="cigar-row ${extra ? 'has-extra' : ''}">
+    <a class="cigar-row-link" href="#/cigar/${c.id}">
+      <div class="cigar-row-art">${cigarSVG(c, { span: 200 })}</div>
+      <div class="cigar-row-body">
+        <div>
+          ${showHouse ? `<div class="micro gold">${esc(c.house.name)}</div>` : ''}
+          <div class="cigar-row-name">${esc(c.name)}</div>
+          <div class="muted small">${esc(size(c))} · ≈${smokeMinutes(c)} min${c.galera ? ` · ${esc(c.galera)}` : ''}</div>
+        </div>
+        ${extra ? '' : `<div class="cigar-row-meta">
+          ${n ? `<span class="pill gold-pill">${n} in humidor</span>` : ''}
+          ${store.wished(c.id) ? `<span class="heart-on">${icon('heart')}</span>` : ''}
+          ${icon('chevron', 'muted')}
+        </div>`}
       </div>
-      <div class="cigar-row-meta">
-        ${extra}
-        ${n ? `<span class="pill gold-pill">${n} in humidor</span>` : ''}
-        ${store.wished(c.id) ? `<span class="heart-on">${icon('heart')}</span>` : ''}
-        ${icon('chevron', 'muted')}
-      </div>
-    </div>
-  </a>`;
+    </a>
+    ${extra ? `<div class="cigar-row-extra">${extra}</div>` : ''}
+  </div>`;
 }
+
+// Shown wherever another maker's cigars are described.
+export const referenceNote = name =>
+  `<p class="muted micro center pad">Reference only. Benchmark Cigar is independent, is not affiliated with ${esc(name)}, and does not sell these cigars.</p>`;
+
+// The Benchmark mark: a surveyor's bench mark (a bar over a broad arrow).
+export const MARK_PATH = 'M5 6.5h14M12 6.5v11.500M12 6.500L6.800 17.500M12 6.500l5.200 11';
+export const mark = (cls = '') =>
+  `<svg class="mark ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${MARK_PATH}"/></svg>`;
 
 // A cigar in a horizontal carousel.
 export function cigarCard(c) {

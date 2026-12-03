@@ -18,7 +18,7 @@ export function render({ query }) {
     `<a class="chip ${on ? 'on' : ''}" href="${link({ origin, strength }, patch)}" data-replace aria-current="${on ? 'true' : 'false'}">${esc(label)}</a>`;
 
   const html = `
-  ${pageHeader({ kicker: 'The Archive', title: 'The Houses', lede: 'Open a house to see its range, blend and flavour profile.' })}
+  ${pageHeader({ kicker: 'Reference', title: 'The Houses', lede: 'An independent guide to the great makers. Open a house to see its range, blend and flavour profile.' })}
 
   <label class="search-field">
     ${icon('search')}

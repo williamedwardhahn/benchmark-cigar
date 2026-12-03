@@ -7,7 +7,7 @@ import * as discover from './views/discover.js';
 import * as housesView from './views/houses.js';
 import * as houseView from './views/house.js';
 import * as cigarView from './views/cigar.js';
-import * as humidor from './views/humidor.js';
+import * as mine from './views/mine.js';
 import * as journal from './views/journal.js';
 import * as guide from './views/guide.js';
 import * as search from './views/search.js';
@@ -17,15 +17,27 @@ const routes = [
   { path: /^\/houses$/, tab: 'houses', view: housesView },
   { path: /^\/house\/(?<id>[\w-]+)$/, tab: 'houses', view: houseView },
   { path: /^\/cigar\/(?<id>[\w-]+)$/, tab: 'houses', view: cigarView },
-  { path: /^\/humidor$/, tab: 'humidor', view: humidor },
-  { path: /^\/journal$/, tab: 'journal', view: journal },
-  { path: /^\/log(?:\/(?<id>[\w-]+))?$/, tab: 'journal', view: { render: journal.renderLog } },
+  { path: /^\/mine$/, tab: 'mine', view: mine },
+  { path: /^\/log(?:\/(?<id>[\w-]+))?$/, tab: 'mine', view: { render: journal.renderLog } },
   { path: /^\/guide$/, tab: 'guide', view: guide },
   { path: /^\/search$/, tab: '', view: search }
 ];
 
 const root = document.getElementById('view');
 let currentPath = null;
+
+// Addresses used before Humidor and Journal were merged into My Cigars.
+const REDIRECTS = { '/humidor': '#/mine', '/journal': '#/mine?tab=journal' };
+
+// A selector that finds the same control again after the view is redrawn.
+function focusKey(el) {
+  if (!el || el === document.body || !root.contains(el)) return null;
+  if (el.id) return `#${CSS.escape(el.id)}`;
+  const d = el.dataset;
+  if (d.action) return `[data-action="${d.action}"]${d.id ? `[data-id="${CSS.escape(d.id)}"]` : ''}${d.delta ? `[data-delta="${d.delta}"]` : ''}`;
+  if (el.matches('a[href]')) return `a[href="${CSS.escape(el.getAttribute('href'))}"]`;
+  return null;
+}
 
 function parse() {
   const raw = location.hash.replace(/^#/, '') || '/';
@@ -36,6 +48,11 @@ function parse() {
 
 function render({ keepScroll = false } = {}) {
   const { path, query } = parse();
+  if (REDIRECTS[path]) {
+    history.replaceState(null, '', REDIRECTS[path]);
+    return render({ keepScroll });
+  }
+  const refocus = focusKey(document.activeElement);
   const route = routes.find(r => r.path.test(path));
   const params = route ? path.match(route.path).groups || {} : {};
   const out = route ? route.view.render({ params, query }) : null;
@@ -46,7 +63,7 @@ function render({ keepScroll = false } = {}) {
     document.title = 'Not found — Benchmark Cigar';
   } else {
     root.innerHTML = out.html;
-    document.title = out.title === 'Benchmark Cigar' ? 'Benchmark Cigar — The Havana Index' : `${out.title} — Benchmark Cigar`;
+    document.title = out.title ? `${out.title} — Benchmark Cigar` : 'Benchmark Cigar — a guide to the great cigar houses';
     route.view.mount?.(root);
   }
 
@@ -58,9 +75,18 @@ function render({ keepScroll = false } = {}) {
   });
 
   const samePage = path === currentPath;
-  if (keepScroll || samePage) window.scrollTo(0, scrollY);
-  else {
+  if (keepScroll || samePage) {
+    window.scrollTo(0, scrollY);
+    // Redrawing replaced the focused control: put focus back on its successor.
+    if (refocus) {
+      const next = root.querySelector(refocus);
+      if (next && !next.disabled) next.focus({ preventScroll: true });
+      else root.focus({ preventScroll: true });
+    }
+  } else {
     window.scrollTo(0, 0);
+    // New screen: move focus to it so keyboard and screen-reader users start at the top.
+    if (currentPath !== null) root.focus({ preventScroll: true });
     root.classList.remove('enter');
     void root.offsetWidth;
     root.classList.add('enter');
@@ -165,7 +191,7 @@ document.addEventListener('submit', e => {
     notes: (data.notes || '').trim()
   };
   // Navigate first so the store's re-render lands on the journal.
-  history.replaceState(null, '', '#/journal');
+  history.replaceState(null, '', '#/mine?tab=journal');
   if (data.fromHumidor && store.count(entry.cigarId) > 0) store.adjust(entry.cigarId, -1);
   store.addEntry(entry);
   toast('Tasting saved');
@@ -180,7 +206,7 @@ if (!store.get().ageOk) {
 
 render();
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 

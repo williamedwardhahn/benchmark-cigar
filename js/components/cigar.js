@@ -74,7 +74,7 @@ export function cigarSVG(c, { span, cls = '' } = {}) {
     ? `<path d="M${L - 0.3},${D / 2} q2.2,-2.6 3.6,-0.4 q0.9,1.9 -1.4,1.5" fill="none" stroke="${mid}" stroke-width="1.5" stroke-linecap="round"/>`
     : '';
 
-  return `<svg class="cigar-svg ${cls}" viewBox="${-pad} ${-pad - 1} ${W.toFixed(1)} ${H.toFixed(1)}" role="img" aria-label="${c.name}, ${c.length} millimetres by ${c.ring} ring gauge" preserveAspectRatio="xMinYMid meet">
+  return `<svg class="cigar-svg ${cls}" viewBox="${-pad} ${-pad - 1} ${W.toFixed(1)} ${H.toFixed(1)}" role="img" aria-label="${c.label || `${c.name}, ${c.length} millimetres by ${c.ring} ring gauge`}" preserveAspectRatio="xMinYMid meet">
   <defs>
     <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="${mid}"/><stop offset=".28" stop-color="${hi}"/><stop offset=".62" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/>
@@ -93,7 +93,9 @@ export function cigarSVG(c, { span, cls = '' } = {}) {
     <rect x="${bx.toFixed(1)}" y="-1" width="${bw.toFixed(1)}" height="${D + 2}" fill="${band.a}"/>
     <rect x="${bx.toFixed(1)}" y="-1" width="${(bw * 0.14).toFixed(1)}" height="${D + 2}" fill="${band.b}"/>
     <rect x="${(bx + bw * 0.86).toFixed(1)}" y="-1" width="${(bw * 0.14).toFixed(1)}" height="${D + 2}" fill="${band.b}"/>
-    <ellipse cx="${(bx + bw / 2).toFixed(1)}" cy="${(D * 0.46).toFixed(1)}" rx="${(bw * 0.2).toFixed(1)}" ry="${(D * 0.2).toFixed(1)}" fill="${band.c}" stroke="${band.b}" stroke-width=".5"/>
+    ${band.mark
+      ? `<g transform="translate(${(bx + bw / 2).toFixed(1)} ${(D / 2).toFixed(1)}) scale(${(Math.min(bw * 0.62, D * 0.6) / 14).toFixed(3)})" fill="none" stroke="${band.c}" stroke-width="1.7" stroke-linecap="round"><path d="M-7,-5.5h14M0,-5.500v11.500M0,-5.500L-5.200,5.500M0,-5.500L5.200,5.500"/></g>`
+      : `<ellipse cx="${(bx + bw / 2).toFixed(1)}" cy="${(D * 0.46).toFixed(1)}" rx="${(bw * 0.2).toFixed(1)}" ry="${(D * 0.2).toFixed(1)}" fill="${band.c}" stroke="${band.b}" stroke-width=".5"/>`}
     <rect x="${bx.toFixed(1)}" y="-1" width="${bw.toFixed(1)}" height="${D + 2}" fill="url(#${id}s)"/>
   </g>
 </svg>`;

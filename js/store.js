@@ -75,13 +75,29 @@ export const store = {
   importJSON(text) {
     const data = JSON.parse(text);
     if (data.app !== 'benchmark-cigar' && data.app !== 'atelier') throw new Error('Not a Benchmark Cigar backup file');
+    // Accept only well-formed values: the file may have been edited by hand.
+    const text80 = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
+    const humidor = {};
+    for (const [id, n] of Object.entries(data.humidor && typeof data.humidor === 'object' ? data.humidor : {})) {
+      const count = Math.floor(Number(n));
+      if (count > 0 && count < 100000) humidor[String(id).slice(0, 80)] = count;
+    }
     state = {
       ...defaults(),
       ageOk: state.ageOk,
       units: data.units === 'imperial' ? 'imperial' : 'metric',
-      humidor: typeof data.humidor === 'object' && data.humidor ? data.humidor : {},
-      wishlist: Array.isArray(data.wishlist) ? data.wishlist : [],
-      journal: Array.isArray(data.journal) ? data.journal : []
+      humidor,
+      wishlist: (Array.isArray(data.wishlist) ? data.wishlist : []).filter(x => typeof x === 'string').map(x => x.slice(0, 80)),
+      journal: (Array.isArray(data.journal) ? data.journal : [])
+        .filter(e => e && typeof e.cigarId === 'string' && typeof e.date === 'string')
+        .map((e, i) => ({
+          id: text80(e.id, 40) || `i${i}`,
+          cigarId: e.cigarId.slice(0, 80),
+          date: e.date.slice(0, 10),
+          rating: Math.min(5, Math.max(1, Math.round(Number(e.rating)) || 3)),
+          pairing: text80(e.pairing, 80),
+          notes: text80(e.notes, 1000)
+        }))
     };
     save();
   }
