@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atelier — The Havana Index</title>
+  <meta name="description" content="The great cigar houses of Cuba and beyond, with every flagship drawn to scale, plus a personal humidor and tasting journal.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Atelier">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="Atelier home"><i></i>Atelier</a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#/" data-tab="discover">Discover</a>
+        <a href="#/houses" data-tab="houses">Houses</a>
+        <a href="#/humidor" data-tab="humidor">Humidor</a>
+        <a href="#/journal" data-tab="journal">Journal</a>
+        <a href="#/guide" data-tab="guide">Guide</a>
+      </nav>
+      <a class="search-link" href="#/search" aria-label="Search">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/></svg>
+        <span>Search</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Primary">
+    <a href="#/" data-tab="discover">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.600L20 11l-5.6 2.400L12 19l-2.400-5.600L4 11l5.600-2.400z"/></svg>
+      <span>Discover</span>
+    </a>
+    <a href="#/houses" data-tab="houses">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l8-6 8 6v9a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/></svg>
+      <span>Houses</span>
+    </a>
+    <a href="#/humidor" data-tab="humidor">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2"/><path d="M3.5 11h17M10 11v2.500h4V11"/></svg>
+      <span>Humidor</span>
+    </a>
+    <a href="#/journal" data-tab="journal">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h11a1 1 0 011 1v15H7a2 2 0 01-2-2V5a1 1 0 011-1zM9 8h6M9 12h6"/></svg>
+      <span>Journal</span>
+    </a>
+    <a href="#/guide" data-tab="guide">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>
+      <span>Guide</span>
+    </a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+    <div class="gate-card">
+      <span class="brand"><i></i>Atelier</span>
+      <h2 id="gateTitle">Are you of legal smoking age?</h2>
+      <p class="muted">This is a reference about premium cigars, intended for adults.</p>
+      <button class="btn block" data-action="confirm-age">Yes, enter</button>
+      <a class="btn ghost block" href="https://www.google.com">No, leave</a>
+    </div>
+  </div>
+
+  <noscript><p style="padding:2rem;color:#fff">Atelier needs JavaScript to run.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+// Houses outside Cuba. Same schema as cuba.js (lengths in mm, ring in 64ths of an inch).
+
+const IN = 25.4;
+const mm = inches => Math.round(inches * IN);
+
+export const newWorld = [
+  {
+    id: 'padron',
+    name: 'Padrón',
+    origin: 'Nicaragua',
+    region: 'Estelí',
+    founded: 1964,
+    strength: 5,
+    prestige: 1,
+    tagline: 'Box-pressed precision and sun-grown Nicaraguan power.',
+    story: 'José Orlando Padrón left Cuba and founded his company in Miami in 1964, famously funded by carpentry work with a hammer he was given. The family moved production to Estelí and controls every step from seed to box. Tobacco for the Anniversary series is aged for years before rolling.',
+    maker: 'Padrón family, Estelí',
+    blend: { wrapper: 'Nicaraguan sun-grown (natural or maduro)', binder: 'Nicaraguan', filler: 'Nicaraguan' },
+    notes: { Earth: 84, Cedar: 62, Leather: 78, Spice: 80, Cocoa: 96, Cream: 60 },
+    pairing: 'Single-barrel bourbon or a double espresso',
+    band: { a: '#F4EBD8', b: '#7A1F1F', c: '#C9A227' },
+    vitolas: [
+      { id: 'padron-1964-exclusivo', name: '1964 Anniversary Exclusivo', line: '1964 Anniversary', length: mm(5.5), ring: 50, shape: 'parejo', pressed: true, shade: 'maduro', year: 1994, flagship: true,
+        note: 'The box-pressed robusto that defined the house: cocoa, coffee and earth.' },
+      { id: 'padron-1926-no-9', name: '1926 Serie No. 9', line: '1926 Serie', length: mm(5.25), ring: 56, shape: 'parejo', pressed: true, shade: 'maduro', year: 2002,
+        note: 'Made to mark José O. Padrón’s 75th birthday. Darker, stronger and more concentrated.' },
+      { id: 'padron-family-reserve-45', name: 'Family Reserve No. 45', line: 'Family Reserve', length: mm(6), ring: 52, shape: 'parejo', pressed: true, shade: 'maduro', year: 2009,
+        note: 'Rolled with tobacco aged ten years, originally for the family’s own celebrations.' },
+      { id: 'padron-3000', name: '3000', line: 'Padrón Series', length: mm(5.5), ring: 52, shape: 'parejo', shade: 'maduro', year: 1964,
+        note: 'The everyday Padrón: rustic in looks, rich in flavour.' }
+    ]
+  },
+  {
+    id: 'arturo-fuente',
+    name: 'Arturo Fuente',
+    origin: 'Dominican Republic',
+    region: 'Bonao & Santiago',
+    founded: 1912,
+    strength: 4,
+    prestige: 1,
+    tagline: 'The Dominican puro they said could not be grown.',
+    story: 'Founded by Arturo Fuente in Florida in 1912 and rebuilt in the Dominican Republic by his son Carlos. In the 1990s Carlos Fuente Jr. grew wrapper leaf at Chateau de la Fuente, against all expert advice, and in 1995 released Fuente Fuente OpusX — the first acclaimed Dominican puro.',
+    maker: 'Tabacalera A. Fuente, Santiago',
+    blend: { wrapper: 'Chateau de la Fuente rosado (OpusX)', binder: 'Dominican', filler: 'Dominican' },
+    notes: { Earth: 70, Cedar: 90, Leather: 76, Spice: 88, Cocoa: 68, Cream: 62 },
+    pairing: 'Tawny port or Cognac XO',
+    band: { a: '#B3261E', b: '#D9B45A', c: '#FFFFFF' },
+    vitolas: [
+      { id: 'fuente-opusx-perfecxion-x', name: 'OpusX PerfecXion X', line: 'Fuente Fuente OpusX', length: mm(6.25), ring: 48, shape: 'parejo', shade: 'colorado', year: 1995, flagship: true,
+        note: 'Cedar, red pepper and a long, sweet finish. One of the most collected cigars made outside Cuba.' },
+      { id: 'fuente-opusx-robusto', name: 'OpusX Robusto', line: 'Fuente Fuente OpusX', length: mm(5.25), ring: 50, shape: 'parejo', shade: 'colorado', year: 1995,
+        note: 'The OpusX blend at its most concentrated.' },
+      { id: 'fuente-hemingway-short-story', name: 'Hemingway Short Story', line: 'Hemingway', length: mm(4), ring: 49, shape: 'perfecto', shade: 'colorado-claro', year: 1983,
+        note: 'A tiny perfecto with a Cameroon wrapper. Sweet, nutty and impossibly charming.' },
+      { id: 'fuente-don-carlos-robusto', name: 'Don Carlos Robusto', line: 'Don Carlos', length: mm(5.25), ring: 50, shape: 'parejo', shade: 'colorado', year: 1976,
+        note: 'Carlos Fuente Sr.’s personal blend, wrapped in African Cameroon.' }
+    ]
+  },
+  {
+    id: 'davidoff',
+    name: 'Davidoff',
+    origin: 'Dominican Republic',
+    region: 'Cibao Valley',
+    founded: 1968,
+    strength: 2,
+    prestige: 1,
+    tagline: 'Swiss precision meets silky Dominican elegance.',
+    story: 'Zino Davidoff launched his brand from his Geneva shop in 1968, first with Cuban tobacco and, from 1990, with cigars made in the Dominican Republic under master blender Hendrik Kelner. The white-band range is a study in finesse.',
+    maker: 'Cigars Davidoff, Santiago',
+    blend: { wrapper: 'Ecuadorian Connecticut', binder: 'Dominican', filler: 'Dominican' },
+    notes: { Earth: 46, Cedar: 80, Leather: 42, Spice: 44, Cocoa: 52, Cream: 96 },
+    pairing: 'Brut Champagne or an 18-year Highland malt',
+    band: { a: '#FFFFFF', b: '#C9A227', c: '#C9A227' },
+    vitolas: [
+      { id: 'davidoff-signature-2000', name: 'Signature 2000', line: 'Signature', length: mm(5), ring: 43, shape: 'parejo', shade: 'claro', year: 1990, flagship: true,
+        note: 'A corona of textbook balance: cream, cedar and white pepper.' },
+      { id: 'davidoff-signature-no-2', name: 'Signature No. 2', line: 'Signature', length: mm(6), ring: 38, shape: 'pigtail', shade: 'claro', year: 1990,
+        note: 'A slender panetela with a pigtail, descended from the original Davidoff shapes.' },
+      { id: 'davidoff-late-hour-churchill', name: 'Winston Churchill The Late Hour', line: 'Winston Churchill', length: mm(7), ring: 48, shape: 'parejo', shade: 'colorado-maduro', year: 2017,
+        note: 'Includes filler finished in Scotch whisky casks. Dark, sweet and unusually full for the house.' },
+      { id: 'davidoff-millennium-robusto', name: 'Millennium Robusto', line: 'Millennium', length: mm(5.25), ring: 50, shape: 'parejo', shade: 'colorado', year: 2001,
+        note: 'A richer Davidoff with a sun-grown Ecuadorian wrapper.' }
+    ]
+  },
+  {
+    id: 'oliva',
+    name: 'Oliva',
+    origin: 'Nicaragua',
+    region: 'Estelí, Condega & Jalapa',
+    founded: 1995,
+    strength: 4,
+    prestige: 2,
+    tagline: 'Generations of Cuban-rooted farming, perfected in Nicaragua.',
+    story: 'The family story begins in 1886, when Melanio Oliva first grew tobacco in Pinar del Río. His grandson Gilberto left Cuba in the 1960s and, after growing leaf across Central America, founded the Oliva Cigar Company in 1995. The Serie V Melanio honours the family patriarch.',
+    maker: 'Tabacalera Oliva, Estelí',
+    blend: { wrapper: 'Ecuadorian Sumatra (Melanio)', binder: 'Nicaraguan', filler: 'Nicaraguan Jalapa ligero' },
+    notes: { Earth: 76, Cedar: 74, Leather: 72, Spice: 78, Cocoa: 88, Cream: 70 },
+    pairing: 'Dark rum or a hazelnut latte',
+    band: { a: '#7A1F1F', b: '#D9B45A', c: '#FFFFFF' },
+    vitolas: [
+      { id: 'oliva-melanio-figurado', name: 'Serie V Melanio Figurado', line: 'Serie V Melanio', length: mm(6.5), ring: 52, shape: 'piramide', pressed: true, shade: 'colorado', year: 2012, flagship: true,
+        note: 'Cigar Aficionado’s Cigar of the Year for 2014: coffee, caramel and woody spice.' },
+      { id: 'oliva-serie-v-double-robusto', name: 'Serie V Double Robusto', line: 'Serie V', length: mm(5), ring: 54, shape: 'parejo', shade: 'colorado-maduro', year: 2007,
+        note: 'A powerful ligero-forward blend with dark chocolate and espresso.' },
+      { id: 'oliva-master-blends-3', name: 'Master Blends 3 Robusto', line: 'Master Blends', length: mm(5), ring: 50, shape: 'parejo', pressed: true, shade: 'colorado-maduro', year: 2006,
+        note: 'A small-batch favourite: rich, sweet and layered.' }
+    ]
+  },
+  {
+    id: 'liga-privada',
+    name: 'Liga Privada',
+    origin: 'Nicaragua',
+    region: 'Estelí',
+    founded: 2007,
+    strength: 5,
+    prestige: 2,
+    tagline: 'A private blend that was never meant to be sold.',
+    story: 'Liga Privada — "private blend" — was developed at Drew Estate as a personal cigar for the company’s own people. Demand from friends who tried it led to a commercial release in 2007. Its dark Connecticut Broadleaf wrapper and dense smoke output made it a modern classic.',
+    maker: 'Drew Estate, Estelí',
+    blend: { wrapper: 'Connecticut Broadleaf (No. 9)', binder: 'Brazilian Mata Fina', filler: 'Honduran & Nicaraguan' },
+    notes: { Earth: 90, Cedar: 60, Leather: 86, Spice: 78, Cocoa: 94, Cream: 58 },
+    pairing: 'Imperial stout or cask-strength rye',
+    band: { a: '#FFFFFF', b: '#151515', c: '#151515' },
+    vitolas: [
+      { id: 'liga-no-9-toro', name: 'No. 9 Toro', line: 'No. 9', length: mm(6), ring: 52, shape: 'parejo', shade: 'oscuro', year: 2007, flagship: true,
+        note: 'Thick, cool smoke with espresso, dark chocolate and sweet earth.' },
+      { id: 'liga-t52-robusto', name: 'T52 Robusto', line: 'T52', length: mm(5), ring: 54, shape: 'parejo', shade: 'maduro', year: 2009,
+        note: 'Wrapped in stalk-cut Connecticut Habano: spicier and more peppery than the No. 9.' },
+      { id: 'liga-feral-flying-pig', name: 'Feral Flying Pig', line: 'Único Serie', length: mm(5.375), ring: 60, shape: 'perfecto', shade: 'oscuro', year: 2011,
+        note: 'A stubby, pigtailed perfecto with a cult following.' }
+    ]
+  },
+  {
+    id: 'ashton',
+    name: 'Ashton',
+    origin: 'Dominican Republic',
+    region: 'Santiago',
+    founded: 1985,
+    strength: 2,
+    prestige: 2,
+    tagline: 'Timeless restraint, made by the Fuente family.',
+    story: 'Founded in 1985 by Philadelphia retailer Robert Levin. Ashton cigars are made by the Fuente family in Santiago, and range from the mild Connecticut-wrapped Classic to the powerful VSG.',
+    maker: 'Tabacalera A. Fuente, Santiago',
+    blend: { wrapper: 'Connecticut shade (Classic)', binder: 'Dominican', filler: 'Dominican' },
+    notes: { Earth: 44, Cedar: 78, Leather: 40, Spice: 40, Cocoa: 50, Cream: 94 },
+    pairing: 'Sauternes, prosecco or oolong tea',
+    band: { a: '#1F3A5F', b: '#D9B45A', c: '#FFFFFF' },
+    vitolas: [
+      { id: 'ashton-classic-magnum', name: 'Classic Magnum', line: 'Classic', length: mm(5), ring: 50, shape: 'parejo', shade: 'claro', year: 1985, flagship: true,
+        note: 'Mild, creamy and nutty: a standard-setter for Connecticut shade cigars.' },
+      { id: 'ashton-vsg-sorcerer', name: 'VSG Sorcerer', line: 'Virgin Sun Grown', length: mm(7), ring: 49, shape: 'parejo', shade: 'colorado-maduro', year: 1999,
+        note: 'An Ecuadorian sun-grown wrapper gives the fullest Ashton: leather, spice and dark wood.' },
+      { id: 'ashton-esg-20', name: 'ESG 20 Year Salute', line: 'Estate Sun Grown', length: mm(6.75), ring: 49, shape: 'parejo', shade: 'colorado', year: 2005,
+        note: 'Wrapped in leaf from Chateau de la Fuente, released to mark the brand’s 20th year.' }
+    ]
+  },
+  {
+    id: 'my-father',
+    name: 'My Father',
+    origin: 'Nicaragua',
+    region: 'Estelí',
+    founded: 2008,
+    strength: 5,
+    prestige: 2,
+    tagline: 'A son’s tribute to a Cuban master roller.',
+    story: 'Jaime García blended the first My Father cigar in secret as a tribute to his father, José "Pepín" García, a celebrated Cuban torcedor who settled in Nicaragua. The family now grows its own tobacco around Estelí and makes cigars in the old Cuban manner.',
+    maker: 'My Father Cigars, Estelí',
+    blend: { wrapper: 'Nicaraguan Habano oscuro (Le Bijou)', binder: 'Nicaraguan', filler: 'Nicaraguan' },
+    notes: { Earth: 80, Cedar: 68, Leather: 82, Spice: 96, Cocoa: 86, Cream: 56 },
+    pairing: 'Añejo tequila or a sherry-cask single malt',
+    band: { a: '#E8B7B0', b: '#D9B45A', c: '#7A1F1F' },
+    vitolas: [
+      { id: 'myfather-le-bijou-torpedo', name: 'Le Bijou 1922 Torpedo Box Pressed', line: 'Le Bijou 1922', length: mm(6.125), ring: 52, shape: 'piramide', pressed: true, shade: 'oscuro', year: 2009, flagship: true,
+        note: 'Cigar Aficionado’s Cigar of the Year for 2015: black pepper, cocoa and dark fruit.' },
+      { id: 'myfather-no-1', name: 'No. 1 Robusto', line: 'My Father', length: mm(5.25), ring: 52, shape: 'parejo', shade: 'colorado', year: 2008,
+        note: 'The original blend, with an Ecuadorian Habano rosado wrapper.' },
+      { id: 'myfather-the-judge', name: 'The Judge Grand Robusto', line: 'The Judge', length: mm(5), ring: 60, shape: 'parejo', pressed: true, shade: 'colorado-maduro', year: 2016,
+        note: 'A broad, box-pressed powerhouse.' }
+    ]
+  },
+  {
+    id: 'plasencia',
+    name: 'Plasencia',
+    origin: 'Nicaragua',
+    region: 'Estelí, Jalapa, Condega & Ometepe',
+    founded: 1865,
+    strength: 4,
+    prestige: 2,
+    tagline: 'Five generations of growers, finally under their own name.',
+    story: 'The Plasencia family began growing tobacco in Cuba in 1865 and became one of the largest premium leaf growers in Central America, with farms and factories in Nicaragua and Honduras. After generations of making cigars for other brands, they launched their own Alma series in 2017.',
+    maker: 'Plasencia Cigars, Estelí',
+    blend: { wrapper: 'Nicaraguan', binder: 'Nicaraguan', filler: 'Aged Nicaraguan estate tobaccos' },
+    notes: { Earth: 78, Cedar: 76, Leather: 74, Spice: 72, Cocoa: 84, Cream: 68 },
+    pairing: 'Aged rum or a pour-over Ethiopian coffee',
+    band: { a: '#151515', b: '#D9B45A', c: '#D9B45A' },
+    vitolas: [
+      { id: 'plasencia-alma-fuerte-sixto', name: 'Alma Fuerte Sixto II Hexagon', line: 'Alma Fuerte', length: mm(6), ring: 60, shape: 'parejo', pressed: true, shade: 'colorado-maduro', year: 2017, flagship: true,
+        note: 'An unusual six-sided press. Full, sweet and deeply earthy.' },
+      { id: 'plasencia-alma-del-campo', name: 'Alma del Campo Guajiro', line: 'Alma del Campo', length: mm(5.5), ring: 54, shape: 'parejo', shade: 'colorado', year: 2017,
+        note: 'The medium-bodied Alma: nuts, cream and gentle spice.' },
+      { id: 'plasencia-alma-del-fuego', name: 'Alma del Fuego Candente', line: 'Alma del Fuego', length: mm(5), ring: 50, shape: 'parejo', shade: 'colorado-maduro', year: 2019,
+        note: 'Built around volcanic-soil tobacco from the island of Ometepe.' }
+    ]
+  },
+  {
+    id: 'camacho',
+    name: 'Camacho',
+    origin: 'Honduras',
+    region: 'Jamastrán Valley, Danlí',
+    founded: 1962,
+    strength: 5,
+    prestige: 3,
+    tagline: 'Bold Honduran Corojo, built to be loud.',
+    story: 'Founded by Simón Camacho in 1962 and later owned by the Eiroa family, who made the brand synonymous with authentic Corojo grown in Honduras’s Jamastrán Valley. Part of the Davidoff group since 2008, it remains proudly full-bodied.',
+    maker: 'Danlí, Honduras',
+    blend: { wrapper: 'Honduran Corojo', binder: 'Honduran Corojo', filler: 'Honduran Corojo' },
+    notes: { Earth: 82, Cedar: 72, Leather: 88, Spice: 90, Cocoa: 70, Cream: 44 },
+    pairing: 'Bourbon or a strong black coffee',
+    band: { a: '#151515', b: '#D4472B', c: '#FFFFFF' },
+    vitolas: [
+      { id: 'camacho-corojo-robusto', name: 'Corojo Robusto', line: 'Corojo', length: mm(5), ring: 50, shape: 'parejo', shade: 'colorado', year: 2000, flagship: true,
+        note: 'An all-Corojo Honduran puro: leather, pepper and cedar.' },
+      { id: 'camacho-triple-maduro', name: 'Triple Maduro Robusto', line: 'Triple Maduro', length: mm(5), ring: 50, shape: 'parejo', shade: 'oscuro', year: 2007,
+        note: 'Maduro wrapper, binder and filler. Dark, dense and sweet.' }
+    ]
+  }
+];
