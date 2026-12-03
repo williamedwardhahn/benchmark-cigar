@@ -2,7 +2,7 @@
 // the cache is only used when the network is unavailable.
 // Fonts and icons never change, so they are served cache-first.
 
-const CACHE = 'atelier-v1';
+const CACHE = 'benchmark-v1';
 const STATIC = /\/assets\/(fonts|icons)\//;
 
 self.addEventListener('install', event => {

@@ -2,12 +2,13 @@
 // Everything lives in this browser's localStorage. Swap `load`/`save` for a
 // remote backend later without touching the views.
 
-const KEY = 'atelier.v1';
+const KEY = 'benchmark.v1';
+const LEGACY_KEY = 'atelier.v1'; // name used before the rebrand
 const defaults = () => ({ ageOk: false, units: 'metric', humidor: {}, wishlist: [], journal: [] });
 
 function load() {
   try {
-    return { ...defaults(), ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    return { ...defaults(), ...JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY) || '{}') };
   } catch {
     return defaults();
   }
@@ -70,10 +71,10 @@ export const store = {
   },
 
   // Backup
-  exportJSON: () => JSON.stringify({ app: 'atelier', version: 1, exported: new Date().toISOString(), ...state }, null, 2),
+  exportJSON: () => JSON.stringify({ app: 'benchmark-cigar', version: 1, exported: new Date().toISOString(), ...state }, null, 2),
   importJSON(text) {
     const data = JSON.parse(text);
-    if (data.app !== 'atelier') throw new Error('Not a Benchmark Cigar backup file');
+    if (data.app !== 'benchmark-cigar' && data.app !== 'atelier') throw new Error('Not a Benchmark Cigar backup file');
     state = {
       ...defaults(),
       ageOk: state.ageOk,

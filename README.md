@@ -1,4 +1,6 @@
-# Benchmark Cigar — The Havana Index
+# Benchmark Cigar
+
+The public website for Benchmark Cigar, served at https://benchmarkcigar.com by GitHub Pages from the `main` branch. Everything in this repository is public: business plans, supplier notes and anything else private live in a separate private repository.
 
 A phone-first, single-page reference to the great cigar houses, with a personal humidor and tasting journal. Plain HTML, CSS and JavaScript modules: no build step, no dependencies.
 
