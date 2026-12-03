@@ -72,5 +72,5 @@ export function render() {
     </div>
   </section>`;
 
-  return { title: 'Atelier', html };
+  return { title: 'Benchmark Cigar', html };
 }

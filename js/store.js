@@ -73,7 +73,7 @@ export const store = {
   exportJSON: () => JSON.stringify({ app: 'atelier', version: 1, exported: new Date().toISOString(), ...state }, null, 2),
   importJSON(text) {
     const data = JSON.parse(text);
-    if (data.app !== 'atelier') throw new Error('Not an Atelier backup file');
+    if (data.app !== 'atelier') throw new Error('Not a Benchmark Cigar backup file');
     state = {
       ...defaults(),
       ageOk: state.ageOk,

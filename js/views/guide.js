@@ -117,7 +117,7 @@ export function render({ query }) {
     </ol>
   </section>
 
-  <p class="muted micro center pad">Atelier is an independent reference for adults of legal smoking age. It sells nothing and is not affiliated with any brand shown. Smoking is harmful to health.</p>`;
+  <p class="muted micro center pad">Benchmark Cigar is an independent reference for adults of legal smoking age. It sells nothing and is not affiliated with any brand shown. Smoking is harmful to health.</p>`;
 
   return { title: 'Guide', html };
 }

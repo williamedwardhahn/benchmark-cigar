@@ -1,6 +1,6 @@
 {
-  "name": "Atelier — The Havana Index",
-  "short_name": "Atelier",
+  "name": "Benchmark Cigar — The Havana Index",
+  "short_name": "Benchmark",
   "description": "The great cigar houses of Cuba and beyond, with a personal humidor and tasting journal.",
   "start_url": "./",
   "scope": "./",

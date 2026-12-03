@@ -1,4 +1,4 @@
-# Atelier — The Havana Index
+# Benchmark Cigar — The Havana Index
 
 A phone-first, single-page reference to the great cigar houses, with a personal humidor and tasting journal. Plain HTML, CSS and JavaScript modules: no build step, no dependencies.
 

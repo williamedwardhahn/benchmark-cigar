@@ -43,10 +43,10 @@ function render({ keepScroll = false } = {}) {
 
   if (!out) {
     root.innerHTML = `<div class="empty"><p class="serif big">That page isn’t in the archive.</p><a class="btn" href="#/">Back to Discover</a></div>`;
-    document.title = 'Not found — Atelier';
+    document.title = 'Not found — Benchmark Cigar';
   } else {
     root.innerHTML = out.html;
-    document.title = out.title === 'Atelier' ? 'Atelier — The Havana Index' : `${out.title} — Atelier`;
+    document.title = out.title === 'Benchmark Cigar' ? 'Benchmark Cigar — The Havana Index' : `${out.title} — Benchmark Cigar`;
     route.view.mount?.(root);
   }
 
@@ -86,7 +86,7 @@ const actions = {
     store.toggleUnits();
   },
   async share(el) {
-    const data = { title: `${el.dataset.title} — Atelier`, url: location.href };
+    const data = { title: `${el.dataset.title} — Benchmark Cigar`, url: location.href };
     try {
       if (navigator.share) await navigator.share(data);
       else {
@@ -107,7 +107,7 @@ const actions = {
     const blob = new Blob([store.exportJSON()], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `atelier-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `benchmark-cigar-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   },
@@ -184,4 +184,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
-window.addEventListener('error', e => console.error('Atelier error:', esc(e.message)));
+window.addEventListener('error', e => console.error('Benchmark Cigar error:', esc(e.message)));
